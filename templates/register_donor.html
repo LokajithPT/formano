@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Register Donor{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-7">
+    <div class="card">
+      <div class="card-header bg-success text-white">
+        <h5 class="mb-0">
+          {% if patient_id %}Register to Donate for Patient #{{ patient_id }}{% else %}Become a Donor{% endif %}
+        </h5>
+      </div>
+      <div class="card-body">
+        <form method="post">
+          <div class="mb-3">
+            <label class="form-label">Your Name</label>
+            <input name="name" required class="form-control" />
+          </div>
+          <div class="mb-3 row">
+            <div class="col">
+              <label class="form-label">Blood Group</label>
+              <input name="blood_group" required class="form-control" placeholder="A+/B-/O+ etc." />
+            </div>
+            <div class="col">
+              <label class="form-label">Phone</label>
+              <input name="phone" required class="form-control" />
+            </div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Email</label>
+            <input name="email" required type="email" class="form-control" />
+          </div>
+
+          <input type="hidden" name="patient_id" value="{{ patient_id or '' }}">
+
+          <div class="d-flex justify-content-end">
+            <a class="btn btn-secondary me-2" href="{{ url_for('home') }}">Back</a>
+            <button class="btn btn-success" type="submit">Register as Donor</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
