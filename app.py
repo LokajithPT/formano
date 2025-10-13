@@ -86,7 +86,11 @@ def register_donor_for_patient(patient_id):
 
 @app.route('/donors')
 def donor_list():
-    donors = Donor.query.all()
+    blood_group = request.args.get('blood_group')
+    if blood_group:
+        donors = Donor.query.filter(Donor.blood_group.ilike(f'%{blood_group}%')).all()
+    else:
+        donors = Donor.query.all()
     return render_template('donors.html', donors=donors)
 
 @app.route('/donor/<int:id>')

@@ -5,6 +5,13 @@
   <h3>Donors</h3>
   <a href="{{ url_for('become_donor') }}" class="btn btn-outline-danger">Add Donor</a>
 </div>
+<form method="GET" action="{{ url_for('donor_list') }}" class="mb-3">
+  <div class="input-group">
+    <input type="text" name="blood_group" class="form-control" placeholder="Search by blood group..." value="{{ request.args.get('blood_group', '') }}">
+    <button class="btn btn-outline-secondary" type="submit">Search</button>
+  </div>
+</form>
+
 
 {% if donors %}
   <div class="row row-cols-1 row-cols-md-2 g-3">
